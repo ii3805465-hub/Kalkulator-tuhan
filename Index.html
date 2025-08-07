@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Futuristik</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(#0f2027, #203a43, #2c5364);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00ffe5;
+    }
+
+    .kalkulator {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid #00ffc3;
+      border-radius: 20px;
+      box-shadow: 0 0 20px #00ffc3;
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      width: 340px;
+    }
+
+    .judul {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px #00ffc3;
+    }
+
+    .layar {
+      width: 100%;
+      height: 60px;
+      font-size: 28px;
+      text-align: right;
+      border: none;
+      background: #000;
+      color: #0f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 15px;
+      box-shadow: inset 0 0 8px #00ffc3;
+    }
+
+    .tombol-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .tombol {
+      padding: 18px;
+      font-size: 18px;
+      border: 1px solid #00ffe5;
+      background: transparent;
+      color: #00ffe5;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: .2s;
+      box-shadow: 0 0 6px #00ffe5;
+    }
+
+    .tombol:hover {
+      background: rgba(0,255,229,0.2);
+      transform: scale(1.05);
+    }
+
+    .operator { color: #ff3cac; border-color: #ff3cac; box-shadow: 0 0 6px #ff3cac; }
+    .hasil { color: #76ff03; border-color: #76ff03; box-shadow: 0 0 6px #76ff03; }
+    .clear { color: #ff1744; border-color: #ff1744; box-shadow: 0 0 6px #ff1744; }
+    .fungsi { color: #29b6f6; border-color: #29b6f6; box-shadow: 0 0 6px #29b6f6; }
+
+    @media (max-width: 400px) {
+      .kalkulator { width: 95%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="kalkulator">
+    <div class="judul">Kalkulator tuhan✝️ untuk amal </div>
+    <input type="text" id="layar" class="layar" disabled placeholder="0" />
+    <div class="tombol-container">
+      <button class="tombol clear" onclick="clr()">C</button>
+      <button class="tombol fungsi" onclick="del()">DEL</button>
+      <button class="tombol fungsi" onclick="inv()">+/-</button>
+      <button class="tombol operator" onclick="add('/')">÷</button>
+
+      <button class="tombol" onclick="add('7')">7</button>
+      <button class="tombol" onclick="add('8')">8</button>
+      <button class="tombol" onclick="add('9')">9</button>
+      <button class="tombol operator" onclick="add('*')">×</button>
+
+      <button class="tombol" onclick="add('4')">4</button>
+      <button class="tombol" onclick="add('5')">5</button>
+      <button class="tombol" onclick="add('6')">6</button>
+      <button class="tombol operator" onclick="add('-')">−</button>
+
+      <button class="tombol" onclick="add('1')">1</button>
+      <button class="tombol" onclick="add('2')">2</button>
+      <button class="tombol" onclick="add('3')">3</button>
+      <button class="tombol operator" onclick="add('+')">+</button>
+
+      <button class="tombol" onclick="add('0')">0</button>
+      <button class="tombol" onclick="add('.')">.</button>
+      <button class="tombol hasil" onclick="calc()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const layar = document.getElementById('layar');
+    const add = v => layar.value += v;
+    const clr = () => layar.value = '';
+    const del = () => layar.value = layar.value.slice(0, -1);
+    const inv = () => layar.value && (layar.value = eval(layar.value + '* -1'));
+    const calc = () => {
+      try {
+        layar.value = eval(layar.value);
+      } catch {
+        layar.value = 'Error';
+      }
+    };
+  </script>
+</body>
+</html>
